@@ -4,7 +4,7 @@ Standards and patterns shared across [kphutt](https://github.com/kphutt) reposit
 
 ## Project Documentation Lifecycle
 
-Most repositories follow the same documentation structure:
+This is the documentation structure for these repositories. Many have only part of it so far:
 
 ```
 ROADMAP.md                              # root — prioritized big rocks
@@ -24,7 +24,7 @@ docs/
 
 ## ROADMAP.md
 
-The PM view. Prioritized list of what's next. It is the plan, not the work queue. Open work lives in the backlog files, described next. Items are big rocks (features, refactors, architectural changes). Mark completed items with ~~strikethrough~~ and checkmark.
+The PM view. Prioritized list of what's next. It is the plan, not the work queue. Open work lives in the backlog files, described next, or in GitHub issues where a repository has none. Items are big rocks (features, refactors, architectural changes). Mark completed items with ~~strikethrough~~ and checkmark.
 
 ## Backlog files
 
@@ -38,9 +38,9 @@ Repositories under active work keep their work in three root files, each named f
 
 The format, its rules and a setup guide are in the [backlog standard](https://github.com/kphutt/skills/tree/main/skills/backlogs).
 
-Feature pull requests never edit the three files. A separate backlog pull request does, opened from the main branch after other pull requests merge. Its title starts with `chore(backlog):`. The files are written for a public reader: no local paths, no personal data, no private links, no unfixed security findings.
+Feature pull requests never edit the three files. Only the maintainer's separate backlog pull request does, opened from the main branch after other pull requests merge. Its title starts with `chore(backlog):`. The files are written for a public reader: no local paths, no personal data, no private links, no unfixed security findings.
 
-The other repositories have not moved to these files yet, this one included. A next step that stays open after a commit goes in the backlog, not in the commit message.
+The other repositories have not moved to these files yet, this one included. A next step that stays open after a commit goes in the backlog files, or in a GitHub issue where a repository has none. It does not go in the commit message.
 
 ## Decision Records (`docs/decisions/`)
 
