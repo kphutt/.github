@@ -13,4 +13,4 @@ Open a GitHub issue. Include:
 
 PRs are welcome for bug fixes. For new features, open an issue first to discuss the approach.
 
-All repositories follow the documentation conventions described in the [repo README](README.md).
+Most repositories follow the documentation conventions in the [conventions README](https://github.com/kphutt/.github/blob/main/README.md).

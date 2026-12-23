@@ -4,13 +4,13 @@ Standards and patterns shared across [kphutt](https://github.com/kphutt) reposit
 
 ## Project Documentation Lifecycle
 
-Every repository follows the same documentation structure:
+Most repositories follow the same documentation structure:
 
 ```
 ROADMAP.md                              # root — prioritized big rocks
-BACKLOG.md                              # root — new repos only: Blocked / In progress / Done
-archive/
-  done-YYYY-MM.md                       # new repos only: older Done entries, one file per month
+<project>-backlog.md                    # root — open work
+<project>-archive.md                    # root — closed work
+<project>-notes.md                      # root — facts git can't show
 docs/
   decisions/
     0001-short-title.md                 # one decision per file
@@ -24,13 +24,23 @@ docs/
 
 ## ROADMAP.md
 
-The PM view. Prioritized list of what's next. It is the plan, not the work queue. In a new repo, open work lives in `BACKLOG.md`; in an existing repo, in the issue tracker. Items are big rocks (features, refactors, architectural changes). Mark completed items with ~~strikethrough~~ and checkmark.
+The PM view. Prioritized list of what's next. It is the plan, not the work queue. Open work lives in the backlog files, described next. Items are big rocks (features, refactors, architectural changes). Mark completed items with ~~strikethrough~~ and checkmark.
 
-## BACKLOG.md (new repos)
+## Backlog files
 
-New repos keep open work in a root `BACKLOG.md` with three sections: Blocked, In progress and Done. When Done grows long, move its older entries to `archive/done-YYYY-MM.md`, one file per month. Write it for a public reader: no local paths, no personal data, no private links, no unfixed security findings.
+Repositories under active work keep their work in three root files, each named for the project:
 
-Older repos track open work in their issue tracker instead. A next step that stays open after a commit goes there (the tracker, or `BACKLOG.md` in a new repo), not in the commit message.
+| File | Holds |
+|---|---|
+| `<project>-backlog.md` | Open work. The section a row sits in is its status |
+| `<project>-archive.md` | Closed work, newest first |
+| `<project>-notes.md` | Facts git can't show, and dated decisions |
+
+The format, its rules and a setup guide are in the [backlog standard](https://github.com/kphutt/skills/tree/main/skills/backlogs).
+
+Feature pull requests never edit the three files. A separate backlog pull request does, opened from the main branch after other pull requests merge. Its title starts with `chore(backlog):`. The files are written for a public reader: no local paths, no personal data, no private links, no unfixed security findings.
+
+The other repositories have not moved to these files yet, this one included. A next step that stays open after a commit goes in the backlog, not in the commit message.
 
 ## Decision Records (`docs/decisions/`)
 
@@ -67,20 +77,28 @@ Required for every initiative. Dump sub-tasks, open questions, half-baked ideas,
 
 ## AGENTS.md Convention
 
-Every repo has an `AGENTS.md` at its root — the tool-agnostic ([agents.md](https://agents.md)) entry point that AI coding assistants read: build commands, architecture overview, key patterns, testing notes, and a pointer to the docs structure.
+Most repos have an `AGENTS.md` at their root — the tool-agnostic ([agents.md](https://agents.md)) entry point that AI coding assistants read: build commands, architecture overview, key patterns, testing notes, and a pointer to the docs structure.
 
 Not a substitute for `README.md`. The README is for humans browsing GitHub. `AGENTS.md` is for AI coding assistants that need to understand the codebase fast.
 
 ## Commit Style
 
-Imperative mood, present tense. First line is a concise summary (under 72 characters). The subject describes the change, not the file.
+The subject starts with a type prefix, then a short summary in the imperative mood, present tense. A scope in brackets after the type is optional. The subject describes the change, not the file.
+
+The usual types:
+- `feat:` for new behaviour
+- `fix:` for a repair
+- `docs:` for text
+- `test:` for tests
+- `ci:` for build and check setup
+- `chore:` for upkeep
 
 Examples:
-- `Add combat initiative development backlog`
-- `Fix remove_link failing on symlinks to directories`
-- `Implement Phase 3: Header Screener and Rules engine`
+- `fix: download the server jar once when two runs start together`
+- `docs: say what the sandbox leaves open`
+- `chore(backlog): sync to 31a6bd9`
 
-No conventional-commits prefix (`feat:`, `fix:`) — just clear English.
+The prefix format comes from [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/).
 
 ## Bootstrapping a New Project
 
@@ -89,10 +107,11 @@ No conventional-commits prefix (`feat:`, `fix:`) — just clear English.
 3. Add `AGENTS.md` — architecture, build commands, conventions
 4. Add `ROADMAP.md` — initial priorities
 5. Create `docs/decisions/` and `docs/design/` directories
+6. Add the three backlog files, following the backlog standard's [setup guide](https://github.com/kphutt/skills/blob/main/skills/backlogs/HOW-TO-START.md)
 
 ## What We Don't Do
 
-- No second project-level backlog file: new repos use `BACKLOG.md` only, and existing repos use their tracker (an initiative whose phases ship separately may keep a phased plan in `docs/design/{name}/backlog.md`)
+- No second project-level backlog file. The archive and notes files are not backlogs. An initiative whose phases ship separately may keep a phased plan in `docs/design/{name}/backlog.md`
 - No decisions inside initiative folders — they're project-wide, not initiative-scoped
 - No formal RFC process for solo/small team work — that's for collecting feedback from others
 - No maintaining a decision index file — `ls docs/decisions/` is the index
